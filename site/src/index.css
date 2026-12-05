@@ -1,0 +1,267 @@
+@import 'tailwindcss';
+
+/* Valeurs par défaut — écrasées au démarrage par config.couleurs */
+:root {
+  --c-bordeaux: #5b1424;
+  --c-nuit: #1c0d10;
+  --c-or: #cfa968;
+  --c-ivoire: #f7f1e8;
+  --c-beige: #e9dccb;
+}
+
+@theme {
+  --color-bordeaux: var(--c-bordeaux);
+  --color-nuit: var(--c-nuit);
+  --color-or: var(--c-or);
+  --color-ivoire: var(--c-ivoire);
+  --color-beige: var(--c-beige);
+
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, 'Consolas', monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--c-bordeaux);
+    color: var(--c-ivoire);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--c-or);
+    color: var(--c-nuit);
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-or);
+    outline-offset: 3px;
+  }
+  .clair :focus-visible {
+    outline-color: var(--c-bordeaux);
+  }
+}
+
+@layer components {
+  /* Titres : capitales fines + serif italique dorée, signature du style */
+  .t-titre {
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .t-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.02em;
+  }
+  .t-label {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .btn-or {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--c-or);
+    color: var(--c-nuit);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 15px 26px;
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .btn-or::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.8s ease;
+  }
+  .btn-or:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -14px rgb(207 169 104 / 0.8);
+  }
+  .btn-or:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-pilule {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .lien-souligne {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+    padding-bottom: 4px;
+    transition: background-size 0.35s ease;
+  }
+  .lien-souligne:hover {
+    background-size: 0% 1px;
+    background-position: right bottom;
+  }
+
+  .conteneur {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .conteneur {
+      padding-inline: 40px;
+    }
+  }
+
+  /* Grain papier, très discret */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .arche {
+    border-radius: 999px 999px 0 0;
+  }
+
+  /* Reflet doré qui balaye le texte */
+  .reflet {
+    background: linear-gradient(100deg, var(--c-or) 0%, var(--c-or) 40%, #fff3d6 50%, var(--c-or) 60%, var(--c-or) 100%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: reflet 1.6s 2.9s ease-out both;
+  }
+  @keyframes reflet {
+    to {
+      background-position: 0% 0;
+    }
+  }
+
+  .champ {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgb(247 241 232 / 0.3);
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: var(--c-ivoire);
+    font: inherit;
+    transition: border-color 0.2s ease;
+  }
+  .champ:focus {
+    outline: none;
+    border-color: var(--c-or);
+  }
+  .champ::placeholder {
+    color: rgb(247 241 232 / 0.5);
+  }
+  select.champ option,
+  select.champ optgroup {
+    background: var(--c-nuit);
+    color: var(--c-ivoire);
+  }
+
+  .puce {
+    border: 1px solid rgb(247 241 232 / 0.3);
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .puce:hover {
+    border-color: var(--c-or);
+  }
+  .puce[aria-pressed='true'] {
+    background: var(--c-or);
+    border-color: var(--c-or);
+    color: var(--c-nuit);
+  }
+
+  .sans-barre {
+    scrollbar-width: none;
+  }
+  .sans-barre::-webkit-scrollbar {
+    display: none;
+  }
+
+  .defile {
+    animation: defile 40s linear infinite;
+  }
+  @keyframes defile {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .pulse-pin {
+    animation: pulse 2.2s ease-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  @keyframes pulse {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .defile,
+  .pulse-pin {
+    animation: none;
+  }
+  .reflet {
+    animation: none;
+    background-position: 0 0;
+  }
+}
