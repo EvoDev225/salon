@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import config from '../config.js'
 import Compteur from './Compteur.jsx'
@@ -37,9 +37,19 @@ export default function Maison() {
   const { maison } = config
   const ref = useRef(null)
   const reduit = useReducedMotion()
+  // Parallaxe seulement sur grand écran : sur mobile, elle remontait les photos et laissait un vide dessous
+  const [large, setLarge] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 1024)
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const maj = () => setLarge(mq.matches)
+    maj()
+    mq.addEventListener('change', maj)
+    return () => mq.removeEventListener('change', maj)
+  }, [])
+  const parallaxe = large && !reduit
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const yGrande = useTransform(scrollYProgress, [0, 1], reduit ? [0, 0] : [60, -60])
-  const yPetite = useTransform(scrollYProgress, [0, 1], reduit ? [0, 0] : [120, -100])
+  const yGrande = useTransform(scrollYProgress, [0, 1], parallaxe ? [60, -60] : [0, 0])
+  const yPetite = useTransform(scrollYProgress, [0, 1], parallaxe ? [120, -100] : [0, 0])
 
   return (
     <section id="maison" ref={ref} className="clair scroll-mt-16 bg-ivoire py-20 text-nuit sm:py-28">
