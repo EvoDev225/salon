@@ -5,16 +5,25 @@ import Compteur from './Compteur.jsx'
 import { Reveal, SurTitre, TitreMixte } from './ui.jsx'
 
 function CachetTournant() {
-  const texte = `${config.marque.nom} · ${config.marque.ville} · depuis 2014 · `
+  // Texte court : il doit tenir exactement sur un tour (circonférence r=46 ≈ 289)
+  const quartier = config.marque.ville.split(',')[0]
+  const texte = `${config.marque.nom} · ${quartier} · depuis 2014 · `
   return (
     <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
       <defs>
-        <path id="cercle-cachet" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
+        <path id="cercle-cachet" d="M14 60a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
       </defs>
       <circle cx="60" cy="60" r="59" fill="var(--c-bordeaux)" />
-      <g className="animate-[spin_22s_linear_infinite] motion-reduce:animate-none" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
-        <text fill="var(--c-or)" fontSize="9.6" fontFamily="DM Mono, monospace" letterSpacing="2.4">
-          <textPath href="#cercle-cachet">{texte.toUpperCase()}</textPath>
+      <circle cx="60" cy="60" r="36" fill="none" stroke="var(--c-or)" strokeOpacity=".45" strokeWidth=".6" />
+      {/* Rotation autour du centre du cercle (60,60), pas du bloc de texte */}
+      <g
+        className="animate-[spin_22s_linear_infinite] motion-reduce:animate-none"
+        style={{ transformBox: 'view-box', transformOrigin: '60px 60px' }}
+      >
+        <text fill="var(--c-or)" fontSize="8.4" fontFamily="DM Mono, monospace">
+          <textPath href="#cercle-cachet" textLength="286" lengthAdjust="spacing">
+            {texte.toUpperCase()}
+          </textPath>
         </text>
       </g>
       <text x="60" y="69" textAnchor="middle" fill="var(--c-ivoire)" fontFamily="Bodoni Moda, serif" fontStyle="italic" fontSize="26">
