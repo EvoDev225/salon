@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import config from '../config.js'
 import { ease } from './ui.jsx'
@@ -115,6 +116,9 @@ export default function Nav() {
         </nav>
       </div>
 
+      {/* Menu rendu directement dans <body> : hors du header (z-50), il passe au-dessus
+          de la barre « Prendre rendez-vous » et du bouton retour en haut */}
+      {createPortal(
       <AnimatePresence>
         {ouvert && (
           <motion.div
@@ -122,7 +126,7 @@ export default function Nav() {
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.6, ease }}
-            className="fixed inset-0 z-[70] flex flex-col bg-bordeaux"
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-bordeaux"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
@@ -163,7 +167,9 @@ export default function Nav() {
             </p>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body,
+      )}
     </motion.header>
   )
 }
